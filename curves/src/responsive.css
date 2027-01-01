@@ -1,0 +1,29 @@
+/* Stop anything from pushing the page sideways */
+*, *::before, *::after { box-sizing: border-box; }
+.layout > *, .columns > * { min-width: 0; }
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .layout { grid-template-columns: 200px minmax(0, 1fr); }
+  main { padding: 18px; }
+  .columns { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+  .layout { display: block; }
+  aside { position: static; width: 100%; height: auto; max-height: 45vh; border-right: 0; border-bottom: 1px solid var(--border); }
+  nav { display: flex; flex-wrap: wrap; gap: 6px; }
+  nav h4 { width: 100%; margin: 10px 0 0; }
+  nav button { width: auto; border: 1px solid var(--border); }
+  nav button.active { border-color: var(--accent); }
+  main { padding: 12px; }
+  main h2 { font-size: 1.5rem; }
+  .card { padding: 12px; }
+  .recharts-responsive-container { height: 280px !important; }
+  button { min-height: 42px; }
+  input { font-size: 16px; } /* stops iPhone zooming in on tap */
+  label { flex-wrap: wrap; }
+  label input { width: 100%; }
+  .row input { max-width: none; width: 100%; }
+}

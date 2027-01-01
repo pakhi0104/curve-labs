@@ -6,6 +6,7 @@ import { formulas } from "./formulas";
 import { solve } from "./solve";
 import Splash from "./splash";
 import "./App.css";
+import "./responsive.css";
 
 const sim = new Simulation();
 const ready = sim.start();

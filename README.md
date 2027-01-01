@@ -6,7 +6,7 @@
 
 A web dashboard for exploring the characteristic curves of electronic devices. Simulations run in the browser using an ngspice-based engine.
 
-**Live demo:** [add your Render website link here](https://YOUR-SITE.onrender.com)
+**Live demo:** https://curve-labs.onrender.com/
 
 > The API runs on a free server, so the first Save or Load may take about a minute.
 

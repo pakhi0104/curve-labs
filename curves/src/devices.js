@@ -49,6 +49,12 @@ export const devices = {
   "Zener (5.1 V)": diode("Is=1n BV=5.1 IBV=1m Rs=1", 0.8, 7),
   "Schottky diode": diode("Is=1u N=1.05 Rs=0.1 BV=40", 0.45, 45),
   "TVS diode": diode("Is=1n BV=15 IBV=1m Rs=0.2", 0.9, 18),
+  "Varactor diode": {
+  "C-V": c(`V1 a 0 PWL(0 0 10m 10)
+D1 0 a M
+.model M D(Is=1e-14 Cjo=100p Vj=0.7 M=0.5)
+.tran 20u 10m 0.1m 20u`, "v(a)", "i(v1)", "Reverse voltage VR (V)", "Capacitance (pF)", { ys: -1e9 }),
+},
   "LED (red)": diode("Is=1e-20 N=2 Rs=2 BV=5", 2.1, 6),
   "LED (blue)": diode("Is=1e-21 N=2.6 Rs=5 BV=5", 3.3, 6),
   "Photodiode": { "Output": c(`V1 a 0 0\nD1 a 0 M\nIl 0 a 0\n.model M D(Is=1n)\n.dc V1 -5 0 0.05`, "v(a)", "i(v1)", "V (V)", "I (uA), dark", { ys: -1e6 }),

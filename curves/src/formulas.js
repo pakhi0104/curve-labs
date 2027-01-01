@@ -21,6 +21,10 @@ export const formulas = {
   "Diode": diode, "Schottky diode": diode,
   "Zener (5.1 V)": { f: ["Rs = (Vin − Vz) / (Iz + IL)", "Pz = Vz·Iz"], calc: ["Series resistor Rs", { "Vin (V)": 12, "Vz (V)": 5.1, "Iz (mA)": 5, "IL (mA)": 10 }, (v, z, i, l) => (v - z) / (i + l) * 1000, "Ω"] },
   "TVS diode": { f: ["Peak pulse power Ppk = Vc·Ipp", "Vc = clamping voltage"], calc: ["Peak power", { "Vc (V)": 24, "Ipp (A)": 10 }, (v, i) => v * i, "W"] },
+  "Varactor diode": {
+  f: ["Cj = Cj0 / (1 + VR/Vj)^m", "LC tuning: f = 1 / (2π√(L·Cj))", "Tuning ratio = Cmax / Cmin", "m = 0.5 abrupt junction, m ≈ 0.33 linearly graded"],
+  calc: ["Cj", { "Cj0 (pF)": 100, "VR (V)": 4, "Vj (V)": 0.7, "m": 0.5 }, (c0, vr, vj, m) => c0 / (1 + vr / vj) ** m, "pF"]
+},
   "LED (red)": led, "LED (blue)": led,
   "Photodiode": { f: ["I = Is·(e^(V/nVt) − 1) − Iph", "Responsivity R = Iph / Popt"], calc: ["Responsivity", { "Iph (µA)": 50, "Popt (µW)": 100 }, (i, p) => i / p, "A/W"] },
   "Solar cell": { f: ["I = Iph − Is·(e^(V/nVt) − 1)", "FF = (Vmp·Imp) / (Voc·Isc)", "η = Pmax / Pin"], calc: ["Fill factor", { "Vmp (V)": 0.5, "Imp (A)": 2.7, "Voc (V)": 0.65, "Isc (A)": 3 }, (a, b, c, d) => a * b / (c * d), ""] },

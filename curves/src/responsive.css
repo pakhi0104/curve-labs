@@ -20,10 +20,14 @@
   main { padding: 12px; }
   main h2 { font-size: 1.5rem; }
   .card { padding: 12px; }
-  .recharts-responsive-container { height: 280px !important; }
   button { min-height: 42px; }
   input { font-size: 16px; } /* stops iPhone zooming in on tap */
   label { flex-wrap: wrap; }
   label input { width: 100%; }
   .row input { max-width: none; width: 100%; }
+}
+.chartbox { width: 100%; height: 400px; }
+
+@media (max-width: 700px) {
+  .chartbox { height: 300px; }
 }

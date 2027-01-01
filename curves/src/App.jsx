@@ -174,7 +174,8 @@ export default function App() {
 
         <section className="card">
           <p>{status || `X: ${curve.xl} | Y: ${curve.yl}`}</p>
-          <ResponsiveContainer width="100%" height={400}>
+           <div className="chartbox">
+          <ResponsiveContainer width="100%" height="100%">
             <LineChart data={data} margin={{ bottom: 10, left: 10 }}>
               <CartesianGrid stroke="var(--border)" />
               <XAxis dataKey="x" type="number" stroke="var(--muted)" domain={["dataMin", "dataMax"]} tickFormatter={short} />
@@ -191,6 +192,7 @@ export default function App() {
               )}
             </LineChart>
           </ResponsiveContainer>
+          </div>   
         </section>
 
         <section className="card readings">
